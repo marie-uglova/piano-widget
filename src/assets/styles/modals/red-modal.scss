@@ -1,0 +1,43 @@
+.red-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+
+  &__content {
+    padding: 20px;
+    background: $c-red;
+    border-radius: 16px;
+    max-width: 90%;
+    width: 440px;
+    text-align: center;
+    text-transform: uppercase;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  &__title {
+    font-size: 25px;
+    line-height: 1.4em;
+    font-weight: bold;
+  }
+
+  &__link {
+    font-size: 14px;
+    color: inherit;
+  }
+
+  &__button {
+    background: white;
+    color: $c-red;
+    text-transform: uppercase;
+  }
+}

@@ -1,0 +1,144 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  min-height: 36px;
+  padding: 0 15px;
+  border-radius: 8px;
+  font: 500 14px $font-roboto;
+  text-decoration: none;
+  border: none;
+  transition: 0.2s;
+
+  &._large,
+  &._extralarge {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  &._large {
+    min-height: $slide-field-height;
+
+    .button__icon {
+      margin-right: 8px;
+    }
+  }
+
+  &._extralarge {
+    min-height: 52px;
+  }
+
+  &._outlined {
+    border: solid 1px $c-border;
+    background: transparent;
+    color: $c-link;
+
+    &:not(:disabled):hover {
+      border-color: $c-link;
+    }
+  }
+
+  &._blue {
+    background: $c-link;
+    color: white;
+
+    &._outlined {
+      background: transparent;
+      border-color: $c-link;
+      color: $c-link;
+
+      &:hover {
+        border-color: $c-link;
+      }
+    }
+  }
+
+  &._orange {
+    background: $c-orange;
+    color: white;
+
+    &._outlined {
+      background: transparent;
+      border-color: $c-orange;
+      color: $c-orange;
+
+      &:hover {
+        border-color: $c-orange;
+      }
+    }
+
+    &._pastel {
+      background: $c-pink-pastel;
+      color: $c-orange;
+    }
+
+    &:disabled {
+      opacity: 1;
+      background: $c-border;
+      color: lighten($c-dark-gray, 32%);
+    }
+  }
+
+  &._red {
+    background: $c-red;
+    color: white;
+  }
+
+  &._white {
+    background: white;
+    color: $c-red;
+  }
+
+  &._dark {
+    background: $c-text;
+    color: #fff;
+  }
+
+  &._yellow {
+    background: $c-yellow;
+    color: $c-text;
+  }
+
+  &._gray {
+    background: $c-dark-gray;
+    color: #fff;
+
+    &._outlined {
+      background: transparent;
+      border-color: $c-dark-gray;
+      color: $c-dark-gray;
+
+      &:hover {
+        border-color: $c-dark-gray;
+      }
+    }
+  }
+
+  &._green {
+    background: $c-green;
+    color: white;
+
+    &._outlined {
+      background: transparent;
+      border-color: $c-green;
+      color: $c-green;
+
+      &:hover {
+        border-color: $c-green;
+      }
+    }
+  }
+
+  &:disabled {
+    opacity: 0.3;
+  }
+
+  &__icon {
+    display: inline-flex;
+    margin-right: 6px;
+    color: currentColor;
+    flex-shrink: 0;
+  }
+}

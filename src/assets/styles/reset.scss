@@ -1,0 +1,22 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font: normal #{$font-size}/#{$line-height} $font-roboto;
+  color: $c-text;
+  background: white;
+}
+
+a {
+  color: $c-link;
+  &:hover {
+    color: lighten($c-link, 10%);
+  }
+}
+
+img {
+  max-width: 100%;
+}

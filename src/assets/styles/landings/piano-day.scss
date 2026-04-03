@@ -1,0 +1,355 @@
+@mixin text-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+@mixin flex($gap: 0, $direction: row) {
+  display: flex;
+  flex-direction: $direction;
+  gap: $gap;
+}
+
+$c-piano-gray: #eee;
+$c-piano-middle-gray: #434343;
+$c-piano-dark-gray: #333;
+$c-piano-widget-height: 550px;
+
+.piano-day {
+  padding: 40px 0;
+
+  &__promo {
+    position: relative;
+    font-size: 0;
+    line-height: 0;
+
+    &-desc {
+      position: absolute;
+      bottom: 16px;
+      left: 0;
+      width: 100%;
+      padding: 0 16px;
+      color: white;
+      font-size: 12px;
+      line-height: 1.5em;
+      text-shadow: 3px 3px 4px rgba(0, 0, 0, 0.25);
+
+      a {
+        @include text-link;
+      }
+    }
+  }
+
+  &__intro,
+  &__subtitle {
+    text-align: center;
+  }
+
+  &__intro {
+    font-size: 20px;
+    padding: 40px 0;
+  }
+
+  &__subtitle {
+    font-size: 25px;
+    line-height: 1.2em;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+
+  &__steps {
+    @include flex(16px, column);
+  }
+
+  &__step {
+    @include flex(16px, column);
+    background: $c-middle-gray;
+    padding: 16px 100px 16px 16px;
+    border-radius: 16px;
+    position: relative;
+
+    &-icon {
+      position: absolute;
+      top: 14px;
+      right: 10px;
+    }
+
+    &-title {
+      font-size: 18px;
+      line-height: 1.2em;
+      font-weight: 600;
+      color: $c-red;
+    }
+
+    &-text {
+      font-size: 14px;
+      line-height: 1.4em;
+
+      p {
+        margin-top: 8px;
+      }
+
+      a {
+        @include text-link;
+      }
+    }
+  }
+
+  &__footer {
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 40px 0;
+
+    a {
+      color: inherit;
+    }
+  }
+
+  &__widget {
+    @include flex(10px, column);
+    width: $c-piano-widget-height;
+    margin: 0 auto;
+  }
+
+  &__widget-container {
+    position: relative;
+    margin-top: 60px;
+    height: $c-piano-widget-height;
+  }
+
+  &__board {
+    @include flex(34px);
+  }
+
+  &__nav {
+    @include flex(16px, column);
+    padding-top: 38px;
+
+    &-row {
+      @include flex(8px);
+      align-items: center;
+    }
+  }
+
+  &__progress {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  &__notes {
+    position: absolute;
+    top: 10px;
+    left: 77px;
+
+    svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transition: all 0.2s ease;
+      &._success {
+        color: $c-green;
+      }
+      &._error {
+        color: $c-red;
+      }
+    }
+
+    $note-positions: (
+            1: (41px, 0),
+            2: (25px, 30px),
+            3: (8px, 59px),
+            4: (12px, 86px),
+            5: (0, 128px),
+            6: (-4px, 153px),
+            7: (-9px, 178px),
+            8: (12px, 204px)
+    );
+
+    @each $index, $pos in $note-positions {
+      svg:nth-child(#{$index}) {
+        transform: translate(nth($pos, 2), nth($pos, 1));
+      }
+    }
+  }
+
+  &__note-labels {
+    position: absolute;
+    bottom: 8px;
+    left: 72px;
+    display: flex;
+    gap: 8px;
+    opacity: 0;
+    visibility: hidden;
+
+    &._visible {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  &__note-label {
+    font-size: 11px;
+    color: $c-red;
+  }
+
+  &__tip.button,
+  &__button {
+    min-height: 30px;
+    height: 30px;
+    border-radius: 16px;
+    text-transform: uppercase;
+    font-size: 11px;
+    line-height: 30px;
+
+    &:not(:disabled):hover {
+      border-color: $c-red;
+    }
+  }
+
+  &__button {
+    min-width: 122px;
+  }
+
+  &__tip {
+    &.button {
+      border: solid 2px $c-red;
+      color: $c-red;
+    }
+  }
+
+  &__play {
+    @include reset-button;
+    font-size: 0;
+    flex-shrink: 0;
+  }
+
+  &__range {
+    height: 22px;
+
+    input[type=range] {
+      appearance: none;
+      width: 73px;
+      height: 10px;
+      border: 3px solid $c-red;
+      border-radius: 4px;
+      background-color: transparent;
+      background-image: linear-gradient($c-red, $c-red);
+      background-repeat: no-repeat;
+      background-size: 0 100%;
+      cursor: pointer;
+
+      &::-webkit-slider-thumb {
+        width: 5px;
+        height: 16px;
+        background: $c-red;
+        border-radius: 2px;
+        appearance: none;
+      }
+
+      &::-moz-range-thumb {
+        width: 5px;
+        height: 16px;
+        background: $c-red;
+        border-radius: 2px;
+        border: none;
+        cursor: pointer;
+      }
+
+      &::-moz-range-track {
+        background: transparent;
+      }
+
+      &:focus {
+        outline: none;
+      }
+
+    }
+  }
+
+  &__tool {
+    position: relative;
+    width: 100%;
+    height: 160px;
+    &:before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 95%;
+      height: 81%;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0 20px 40px 30px rgba(0, 0, 0, 0.25), 5px 20px 30px 20px rgba(0, 0, 0, 0.8);
+      opacity: 0.5;
+      z-index: -1;
+    }
+  }
+
+  &__keys {
+    list-style: none;
+    position: absolute;
+    bottom: 2px;
+    left: 64px;
+    width: calc(100% - 64px - 20px);
+    height: calc(100% - 31px);
+    display: flex;
+  }
+
+  &__key {
+    @include reset-button;
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+
+    &._black {
+      z-index: 2;
+      width: 22px;
+      max-height: 200px;
+      height: 58%;
+      margin: 0 -11px;
+      border-radius: 0 0 5px 5px;
+      background: linear-gradient($c-piano-dark-gray, black);
+
+      &._active {
+        box-shadow: inset -5px -10px 10px rgba(255,255,255,0.1);
+        background: linear-gradient(to bottom, black, $c-piano-middle-gray);
+      }
+    }
+
+    &._white {
+      width: calc(100% / 15);
+      height: 100%;
+      border-radius: 0 0 8px 8px;
+      border: 1px solid black;
+      background: linear-gradient(white 96%, $c-piano-gray 4%);
+
+      &.active {
+        box-shadow: inset -5px 5px 20px rgba(0,0,0,0.2);
+        background: linear-gradient(to bottom, white 0%, $c-piano-gray 100%);
+      }
+    }
+
+    &._shown {
+      span {
+        visibility: visible;
+        opacity: 1;
+      }
+    }
+
+    span {
+      visibility: hidden;
+      opacity: 0;
+      position: absolute;
+      left: 0;
+      bottom: 20px;
+      width: 100%;
+      color: $c-red;
+      font-size: 11px;
+      text-align: center;
+      transition: 0.2s;
+    }
+  }
+}
